@@ -1,26 +1,25 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Auto-merge GitHub Actions updates through a PR once its checks pass",
   "packageRules": [
     {
+      "description": "Auto-merge GitHub Actions",
       "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
       "automerge": true,
-      "automergeType": "branch",
-      "matchUpdateTypes": ["minor", "patch"],
+      "automergeType": "pr",
       "minimumReleaseAge": "3 days",
-      "ignoreTests": true
+      "ignoreTests": false
     },
     {
-      "description": "Automerge trusted actions sooner",
+      "description": "Auto-merge trusted GitHub Actions sooner",
       "matchManagers": ["github-actions"],
-      "matchPackageNames": [
-        "/^bjw-s-labs\//",
-        "/^actions\//"
-      ],
-      "automerge": true,
-      "automergeType": "branch",
+      "matchPackageNames": ["/^actions\\//", "/^bjw-s-labs\\//"],
       "matchUpdateTypes": ["minor", "patch", "digest"],
+      "automerge": true,
+      "automergeType": "pr",
       "minimumReleaseAge": "1 minute",
-      "ignoreTests": true
+      "ignoreTests": false
     }
   ]
 }
